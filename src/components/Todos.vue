@@ -25,6 +25,11 @@ function createTodo() {
     listTodos();
   });
 }
+
+  
+  function deleteTodo(id: string) {
+    client.models.Todo.delete({ id })
+  }
     
 // fetch todos when the component is mounted
  onMounted(() => {
@@ -39,6 +44,8 @@ function createTodo() {
     <button @click="createTodo">+ new</button>
     <ul>
       <li 
+              
+        @click="deleteTodo(todo.id)"
         v-for="todo in todos" 
         :key="todo.id">
         {{ todo.content }}
